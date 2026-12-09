@@ -5,13 +5,15 @@
   "version": "1.0.1",
   "description": "Connect logistics work to CargoPilot",
 
+  
+  
   "permissions": [
+    "storage",
     "activeTab",
     "scripting"
   ],
-
   "host_permissions": [
-    "http://127.0.0.1:8000/*"
+    "http://localhost:8000/*"
   ],
 
   "action": {

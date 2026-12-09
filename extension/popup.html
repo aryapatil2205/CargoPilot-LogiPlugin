@@ -1,40 +1,178 @@
-<!doctype html>
-<html>
-  <head>
-    <title>CargoPilot Connect</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <h2>📦 CargoPilot Connect</h2>
-    <p>AI Powered Logistics Workspace</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CargoPilot Connect</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-    <label>Shipment ID</label>
-    <input id="shipment" placeholder="SHP-1024" />
+  <!-- ==========================================
+       AUTH SECTION
+       ========================================== -->
+  <div id="authSection">
 
-    <label>Invoice Weight (KG)</label>
-    <input id="invoiceWeight" type="number" placeholder="500" />
+    <div class="brand">
+      <div class="logo">📦</div>
+      <h2>CargoPilot Connect</h2>
+      <p>AI Powered Logistics Workspace</p>
+    </div>
 
-    <label>Packing List Weight (KG)</label>
-    <input id="packingWeight" type="number" placeholder="520" />
+    <!-- LOGIN -->
+    <section id="loginView" class="auth-card">
+      <h2>Welcome Back!</h2>
+      <p class="subtitle">Login to your workspace</p>
 
-    <label>Document Information</label>
-    <textarea
-      id="details"
-      placeholder="Paste invoice or packing list text"
-    ></textarea>
+      <label>Email Address</label>
+      <input id="loginEmail" type="email" placeholder="Enter your email">
 
-    <label>Missing Documents</label>
-    <input id="missingDocs" placeholder="Certificate of Origin" />
+      <label>Password</label>
+      <input id="loginPassword" type="password" placeholder="Enter your password">
 
-    <button id="capture">Capture Current Page</button>
+      <button id="loginBtn">Sign In</button>
 
-    <button id="send">Send to CargoPilot</button>
+      <p class="switch-text">
+        Don't have an account?
+        <a href="#" id="showSignup">Create Account</a>
+      </p>
+    </section>
 
-    <button id="analyze">Analyze with AI</button>
+    <!-- SIGNUP -->
+    <section id="signupView" class="auth-card hidden">
+      <h2>Create Account</h2>
+      <p class="subtitle">Join CargoPilot Workspace</p>
+      <div id="authStatus" role="status"></div>
 
-    <div id="status"></div>
-    <pre id="aiResult"></pre>
+      <label>Full Name</label>
+      <input id="signupName" placeholder="Enter your name">
 
-    <script src="popup.js"></script>
-  </body>
+      <label>Email Address</label>
+      <input id="signupEmail" type="email" placeholder="Enter your email">
+
+      <label>Company Name</label>
+      <input id="signupCompany" placeholder="Enter company name">
+
+      <label>Password</label>
+      <input id="signupPassword" type="password" placeholder="Minimum 8 characters">
+
+      <button id="signupBtn">Create Account</button>
+
+      <p class="switch-text">
+        Already have an account?
+        <a href="#" id="showLogin">Sign In</a>
+      </p>
+    </section>
+
+  </div>
+
+  <!-- ==========================================
+       DASHBOARD SECTION
+       ========================================== -->
+  <div id="dashboardSection" class="hidden">
+
+    <!-- Header -->
+    <div class="dashboard-header">
+      <div>
+        <h2>📦 CargoPilot Connect</h2>
+        <p>AI Powered Logistics Workspace</p>
+      </div>
+      <button id="logoutBtn" class="logout-btn">Logout</button>
+    </div>
+
+    <!-- User info -->
+    <div class="user-info">
+      <span>Logged in as</span>
+      <strong id="userName">Admin</strong>
+      <small id="userCompany"></small>
+    </div>
+
+    <!-- ==========================================
+         TAB NAVIGATION
+         ========================================== -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="shipmentTab">Shipment</button>
+      <button class="tab-btn" data-tab="scannerTab">AI Scanner</button>
+    </div>
+
+    <!-- ==========================================
+         TAB 1: SHIPMENT (existing fields)
+         ========================================== -->
+    <div id="shipmentTab" class="tab-content active">
+
+      <label>Shipment ID</label>
+      <input id="shipment" placeholder="SHP-1024">
+
+      <label>Invoice Weight (KG)</label>
+      <input id="invoiceWeight" type="number" placeholder="500">
+
+      <label>Packing List Weight (KG)</label>
+      <input id="packingWeight" type="number" placeholder="520">
+
+      <label>Document Information</label>
+      <textarea id="details" placeholder="Paste invoice or packing list text"></textarea>
+
+      <label>Missing Documents</label>
+      <input id="missingDocs" placeholder="Certificate of Origin">
+
+      <button id="capture">Capture Current Page</button>
+      <button id="send">Send to CargoPilot</button>
+      <button id="analyze" class="analyze-btn">Analyze with AI</button>
+
+      <div id="status" role="status"></div>
+      <pre id="aiResult"></pre>
+
+    </div>
+
+    <!-- ==========================================
+         TAB 2: AI SCANNER (new features)
+         ========================================== -->
+    <div id="scannerTab" class="tab-content">
+
+      <!-- Document Scanner -->
+      <section class="scanner-block">
+        <h3>📄 AI Document Scanner</h3>
+        <p class="hint">Upload a document — AI will extract the data automatically</p>
+
+        <label>Document Type</label>
+        <select id="docType">
+          <option value="invoice">Invoice</option>
+          <option value="packing_list">Packing List</option>
+          <option value="bill_of_lading">Bill of Lading</option>
+        </select>
+
+        <label>Select File (Image / PDF)</label>
+        <input type="file" id="docFile" accept="image/*,application/pdf">
+
+        <button id="scanDoc">🔍 Scan Document</button>
+
+        <pre id="extractedData" class="result-box"></pre>
+      </section>
+
+      <!-- Missing Documents Check -->
+      <section class="scanner-block">
+        <h3>✅ Missing Documents Check</h3>
+
+        <label>Shipment Type</label>
+        <select id="shipmentType">
+          <option value="international">International</option>
+          <option value="domestic">Domestic</option>
+        </select>
+
+        <p class="uploaded-info">
+          Uploaded docs:
+          <span id="uploadedList">none</span>
+        </p>
+
+        <button id="checkDocs">📋 Check Missing Documents</button>
+
+        <p id="docStatus" class="status-line"></p>
+      </section>
+
+    </div>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
 </html>
